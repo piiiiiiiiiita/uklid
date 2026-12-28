@@ -29,4 +29,7 @@
   <Target Name="NativeCore" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
     <Exec Command="call native.cmd" />
   </Target>
+  <Target Name="PublishWinUIResources" AfterTargets="Publish" DependsOnTargets="GenerateProjectPriFile">
+    <Copy SourceFiles="$(TargetDir)resources.pri" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+  </Target>
 </Project>
