@@ -6,7 +6,9 @@ Nativní přehled úložiště a úklid vývojářských cache. Na Macu a Window
 
 ## Stažení
 
-Po každém pushi se v [GitHub Actions](https://github.com/piiiiiiiiiita/uklid/actions/workflows/build.yml) sestaví dvě verze. Přihlas se na GitHub, otevři poslední úspěšný běh a v části **Artifacts** stáhni ZIP pro svůj počítač.
+Hotovou aplikaci stáhni z [posledního vydání na GitHubu](https://github.com/piiiiiiiiiita/uklid/releases/latest). V části **Assets** vyber balíček pro svůj počítač.
+
+Pro další vývoj začni v [předávacím souboru](HANDOFF.md). Testovací sestavení jednotlivých commitů jsou v [GitHub Actions](https://github.com/piiiiiiiiiita/uklid/actions/workflows/build.yml).
 
 | Balíček | Jak ho spustit |
 | --- | --- |
@@ -177,7 +179,7 @@ Každá započtená položka patří do jedné kategorie. Kontext složky má p�
 
 ## Jak vznikají návrhy úklidu cache
 
-Z [projektového deníku](uklid.jsonl) vycházejí například pravidla pro Homebrew, pnpm, VS Code a Next.js. Deník sloužil jako podklad při vývoji. Za běhu se neimportuje ani nepřibaluje k aplikaci. Přesné cesty a přípustné tvary položek určuje [src/rules.rs](src/rules.rs).
+Z místního projektového deníku `uklid.jsonl` vycházejí například pravidla pro Homebrew, pnpm, VS Code a Next.js. Deník se nesdílí v Gitu, za běhu se neimportuje ani nepřibaluje k aplikaci. Přesné cesty a přípustné tvary položek určuje [src/rules.rs](src/rules.rs).
 
 - Homebrew downloads, npm _cacache, pip http-v2, metadata pnpm, instalační cache VS Code a archivy Composeru se posuzují jen ve známých cestách uživatele.
 - U Next.js musí existovat package.json v rámci skenu a odpovídající struktura generovaných balíků Webpacku. Turbopack se jen započítá.

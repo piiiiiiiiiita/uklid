@@ -1,5 +1,8 @@
 /target/
 /build/
+/.codegraph/
+/uklid.jsonl
+/Vyvojove-nastroje.md
 **/bin/Release/
 **/bin/Debug/
 /windows/obj/

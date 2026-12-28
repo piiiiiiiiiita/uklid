@@ -1,8 +1,37 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
+#if os(macOS)
+private final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationWillTerminate(_ notification: Notification) {
+        let id = "local.uklid.app"
+        guard Bundle.main.bundleIdentifier == id,
+              NSRunningApplication.runningApplications(withBundleIdentifier: id).count <= 1 else { return }
+
+        var path = [CChar](repeating: 0, count: Int(PATH_MAX))
+        let length = confstr(_CS_DARWIN_USER_CACHE_DIR, &path, path.count)
+        guard length > 1, length <= path.count else { return }
+        let manager = FileManager.default
+        let root = manager.string(withFileSystemRepresentation: path, length: length - 1)
+        let cache = URL(fileURLWithPath: root).appendingPathComponent(id)
+        guard (try? cache.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink) == false else { return }
+        for name in ["com.apple.metal", "com.apple.metalfe"] {
+            let directory = cache.appendingPathComponent(name)
+            guard (try? directory.resourceValues(forKeys: [.fileResourceTypeKey]).fileResourceType) == .directory else { continue }
+            try? manager.removeItem(at: directory)
+        }
+        // rmdir preserves any other entries in the app's cache.
+        rmdir(cache.path)
+    }
+}
+#endif
+
 @main
 struct Uklid: App {
+    #if os(macOS)
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    #endif
+
     var body: some Scene {
         #if os(macOS)
         Window("Úklid", id: "main") {
