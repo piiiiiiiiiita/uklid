@@ -35,6 +35,7 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
         handle = WindowNative.GetWindowHandle(this);
+        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "art", "AppIcon.ico"));
         AppWindow.Resize(new Windows.Graphics.SizeInt32 { Width = 1180, Height = 860 });
         timer.Tick += (_, _) => Progress.Text = $"Procházím soubory…  {Engine.uklid_progress():N0}";
         Root.SizeChanged += (_, _) => ArrangePanels();
@@ -261,7 +262,7 @@ public sealed partial class MainWindow : Window
     void SetBusy(bool active, bool cleaning = false)
     {
         busy = active;
-        Actions.IsEnabled = !active;
+        Home.IsEnabled = ChooseFolder.IsEnabled = Rescan.IsEnabled = !active;
         Busy.Visibility = Show(active);
         Spinner.IsActive = active;
         Cancel.IsEnabled = true;

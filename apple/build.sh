@@ -14,7 +14,7 @@ case "${1:-macos}" in
         content="$root/Contents"
         executable="$content/MacOS/$binary_name"
         mkdir -p "$content/Resources"
-        cp art/ridge-*.jpg "$content/Resources/"
+        cp art/AppIcon.icns art/ridge-*.jpg "$content/Resources/"
         lib=target/release/libuklid.a
         cargo build --release --locked
         ;;
@@ -48,7 +48,9 @@ xcrun --sdk "$sdk" swiftc -target "$triple" -swift-version 6 -Osize -whole-modul
     -parse-as-library -import-objc-header apple/Uklid.h apple/*.swift "$lib" \
     -Xlinker -dead_strip -o "$executable"
 cp apple/Info.plist "$content/Info.plist"
-if [[ "$sdk" != macosx ]]; then
+if [[ "$sdk" == macosx ]]; then
+    plutil -insert CFBundleIconFile -string AppIcon.icns "$content/Info.plist"
+else
     plutil -insert MinimumOSVersion -string 16.0 "$content/Info.plist"
     plutil -insert UIDeviceFamily -json '[1,2]' "$content/Info.plist"
     plutil -insert UILaunchScreen -json '{}' "$content/Info.plist"

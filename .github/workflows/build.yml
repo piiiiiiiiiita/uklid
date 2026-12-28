@@ -18,6 +18,7 @@ jobs:
           bash apple/build.sh macos
           ditto -c -k --keepParent build/Úklid.app build/Uklid-macOS-arm64.zip
           ditto -x -k build/Uklid-macOS-arm64.zip "$RUNNER_TEMP/check"
+          test -s "$RUNNER_TEMP/check/Úklid.app/Contents/Resources/AppIcon.icns"
           codesign --verify --strict --deep "$RUNNER_TEMP/check/Úklid.app"
       - uses: actions/upload-artifact@v7
         with:
@@ -40,7 +41,7 @@ jobs:
           dotnet publish windows\Uklid.csproj -c Release -r win-x64 -p:Platform=x64 --self-contained true -p:WindowsAppSDKSelfContained=true -o build\windows
       - name: Ověřit obsah a zabalit aplikaci
         run: |
-          foreach ($file in 'Úklid.exe', 'uklid_core.dll', 'coreclr.dll', 'Microsoft.UI.Xaml.dll', 'art/ridge-0.jpg') {
+          foreach ($file in 'Úklid.exe', 'uklid_core.dll', 'coreclr.dll', 'Microsoft.UI.Xaml.dll', 'art/AppIcon.ico', 'art/ridge-0.jpg') {
             if (!(Test-Path "build/windows/$file" -PathType Leaf)) { throw "Chybí $file" }
           }
           Compress-Archive -Path build/windows/* -DestinationPath build/Uklid-Windows-x64.zip
@@ -49,3 +50,13 @@ jobs:
           path: build/Uklid-Windows-x64.zip
           archive: false
           if-no-files-found: error
+      - name: Zachytit ikony EXE, okna a hlavního panelu
+        shell: powershell
+        timeout-minutes: 2
+        run: ./windows/verify-icons.ps1
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Uklid-Windows-icons
+          path: build/icons/*.png
+          if-no-files-found: warn

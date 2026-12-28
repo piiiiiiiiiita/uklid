@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Úklid</title>
+  <defs>
+    <linearGradient id="porcelain" x2=".18" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".5" stop-color="#fafaff"/>
+      <stop offset="1" stop-color="#e8e9fa"/>
+    </linearGradient>
+    <linearGradient id="violet" x1=".27" x2=".73" y2="1">
+      <stop stop-color="#9b8aff"/>
+      <stop offset=".45" stop-color="#7256ed"/>
+      <stop offset="1" stop-color="#4932bd"/>
+    </linearGradient>
+    <linearGradient id="iris" x2=".9" y2=".4">
+      <stop stop-color="#b7acff"/>
+      <stop offset=".55" stop-color="#9381f7"/>
+      <stop offset="1" stop-color="#735ce2"/>
+    </linearGradient>
+    <linearGradient id="lilac" x2=".9" y2=".4">
+      <stop stop-color="#cbc2ff"/>
+      <stop offset=".55" stop-color="#ad9efa"/>
+      <stop offset="1" stop-color="#8f78ed"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity=".5"/>
+      <stop offset=".45" stop-color="white" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#241589" stop-opacity=".24"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dy="15" dx="0" stdDeviation="15" flood-color="#0f1134" flood-opacity=".19"/>
+      <feDropShadow dy="3" dx="0" stdDeviation="2" flood-opacity=".10"/>
+    </filter>
+    <filter id="lift" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dy="14" dx="0" stdDeviation="14" flood-color="#4435a9" flood-opacity=".23"/>
+    </filter>
+    <path id="layer" d="M244 478 470 608 Q512 632 554 608 L780 478
+      C799 498 797 527 768 544 L554 668 Q512 692 470 668 L256 544 C227 527 225 498 244 478Z"/>
+  </defs>
+  <path id="macOS" fill="url(#porcelain)" filter="url(#shadow)" stroke="url(#rim)" stroke-width="3"
+    d="M386 100 H638 C730 100 776 100 825 126 C856 142 882 168 898 199 C924 248 924 294 924 386
+       V638 C924 730 924 776 898 825 C882 856 856 882 825 898 C776 924 730 924 638 924
+       H386 C294 924 248 924 199 898 C168 882 142 856 126 825 C100 776 100 730 100 638
+       V386 C100 294 100 248 126 199 C142 168 168 142 199 126 C248 100 294 100 386 100Z"/>
+  <!-- Windows uses the stack alone with viewBox="180 180 664 664". -->
+  <g id="stack" filter="url(#lift)" stroke="url(#rim)" stroke-width="4" stroke-linejoin="round">
+    <use href="#layer" fill="url(#lilac)" y="128"/>
+    <use href="#layer" fill="url(#iris)"/>
+    <path fill="url(#violet)" d="M470 224 Q512 200 554 224 L766 346
+      C804 368 804 406 766 428 L554 550 Q512 574 470 550 L258 428 C220 406 220 368 258 346Z"/>
+  </g>
+</svg>

@@ -16,10 +16,12 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\art\AppIcon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.251106002" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4948" />
+    <Content Include="$(ApplicationIcon)" Link="art\AppIcon.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
     <Content Include="..\art\ridge-*.jpg" Link="art\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
     <Content Include="..\target\uklid_core.dll" Link="uklid_core.dll" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
