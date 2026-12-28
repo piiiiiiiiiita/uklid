@@ -1,0 +1,26 @@
+SDKROOT = iphoneos
+ALWAYS_SEARCH_USER_PATHS = NO
+SUPPORTED_PLATFORMS = iphoneos iphonesimulator
+IPHONEOS_DEPLOYMENT_TARGET = 16.0
+TARGETED_DEVICE_FAMILY = 1,2
+ARCHS = arm64
+PRODUCT_BUNDLE_IDENTIFIER = local.volno.app
+PRODUCT_NAME = $(TARGET_NAME)
+// Keep the executable name in NFD (U + U+0301) so codesign excludes it from sealed resources.
+EXECUTABLE_NAME = $(EXECUTABLE_PREFIX)Úklid$(EXECUTABLE_SUFFIX)
+INFOPLIST_KEY_CFBundleDisplayName = $(PRODUCT_NAME)
+INFOPLIST_KEY_NSHumanReadableCopyright = Autor: Píta
+CODE_SIGN_STYLE = Automatic
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_UILaunchScreen_Generation = YES
+INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES
+INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES
+INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown
+SWIFT_VERSION = 6.0
+SWIFT_OBJC_BRIDGING_HEADER = Volno.h
+RUST_TARGET = aarch64-apple-ios
+RUST_TARGET[sdk=iphonesimulator*] = aarch64-apple-ios-sim
+LIBRARY_SEARCH_PATHS = "$(SRCROOT)/../target/$(RUST_TARGET)/release"
+OTHER_LDFLAGS = -lvolno

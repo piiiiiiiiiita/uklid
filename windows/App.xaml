@@ -1,0 +1,90 @@
+<Application
+    x:Class="Volno.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.UI.Xaml.Controls">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <controls:XamlControlsResources />
+            </ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="Warning" Color="#985109"/>
+                    <SolidColorBrush x:Key="Positive" Color="#04725C"/>
+                    <SolidColorBrush x:Key="CanvasFill" Color="#FAFAFD"/>
+                    <SolidColorBrush x:Key="Surface" Color="White"/>
+                    <SolidColorBrush x:Key="Hairline" Color="#E6E6EF"/>
+                    <SolidColorBrush x:Key="Highlight" Color="#5944C7"/>
+                    <SolidColorBrush x:Key="SelectedFill" Color="#EEEBFF"/>
+                    <SolidColorBrush x:Key="Muted" Color="#626578"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="Warning" Color="#FFC67F"/>
+                    <SolidColorBrush x:Key="Positive" Color="#7EDDCC"/>
+                    <SolidColorBrush x:Key="CanvasFill" Color="#14151C"/>
+                    <SolidColorBrush x:Key="Surface" Color="#1E202A"/>
+                    <SolidColorBrush x:Key="Hairline" Color="#353845"/>
+                    <SolidColorBrush x:Key="Highlight" Color="#B7ACFF"/>
+                    <SolidColorBrush x:Key="SelectedFill" Color="#312D48"/>
+                    <SolidColorBrush x:Key="Muted" Color="#B1B5CA"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="Warning" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                    <SolidColorBrush x:Key="Positive" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                    <SolidColorBrush x:Key="CanvasFill" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="Surface" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="Hairline" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                    <SolidColorBrush x:Key="Highlight" Color="{ThemeResource SystemColorHotlightColor}"/>
+                    <SolidColorBrush x:Key="SelectedFill" Color="{ThemeResource SystemColorWindowColor}"/>
+                    <SolidColorBrush x:Key="Muted" Color="{ThemeResource SystemColorWindowTextColor}"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <Style x:Key="PrimaryAction" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+                <Setter Property="CornerRadius" Value="9"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Padding" Value="16,7"/>
+            </Style>
+            <Style x:Key="NavButton" TargetType="Button">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <Setter Property="CornerRadius" Value="9"/>
+                <Setter Property="Padding" Value="12,8"/>
+            </Style>
+            <Style x:Key="ActiveNav" TargetType="Button" BasedOn="{StaticResource NavButton}">
+                <Setter Property="Background" Value="{ThemeResource SelectedFill}"/>
+                <Setter Property="Foreground" Value="{ThemeResource Highlight}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+            </Style>
+            <Style x:Key="Card" TargetType="StackPanel">
+                <Setter Property="Background" Value="{ThemeResource Surface}"/>
+                <Setter Property="BorderBrush" Value="{ThemeResource Hairline}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="16"/>
+                <Setter Property="Spacing" Value="6"/>
+            </Style>
+            <Style x:Key="SelectedCard" TargetType="StackPanel" BasedOn="{StaticResource Card}">
+                <Setter Property="Background" Value="{ThemeResource SelectedFill}"/>
+                <Setter Property="BorderBrush" Value="{ThemeResource Highlight}"/>
+                <Setter Property="BorderThickness" Value="2"/>
+            </Style>
+            <Style x:Key="Note" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource Muted}"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+            </Style>
+            <Style x:Key="Emphasis" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{ThemeResource Highlight}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+            </Style>
+            <Style x:Key="WarningText" TargetType="TextBlock" BasedOn="{StaticResource Emphasis}">
+                <Setter Property="Foreground" Value="{ThemeResource Warning}"/>
+            </Style>
+            <Style x:Key="PositiveText" TargetType="TextBlock" BasedOn="{StaticResource Emphasis}">
+                <Setter Property="Foreground" Value="{ThemeResource Positive}"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

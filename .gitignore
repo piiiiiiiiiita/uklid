@@ -1,0 +1,9 @@
+/target/
+/build/
+**/bin/Release/
+**/bin/Debug/
+/windows/obj/
+/windows/bin/
+*.xcuserstate
+xcuserdata/
+.DS_Store

@@ -1,0 +1,206 @@
+<Window x:Class="Volno.MainWindow" Title="Úklid"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid x:Name="Root" Background="{ThemeResource CanvasFill}" Loaded="Start">
+        <SplitView x:Name="Shell" OpenPaneLength="216" DisplayMode="Inline" IsPaneOpen="True"
+                   PaneBackground="{ThemeResource Surface}">
+            <SplitView.Pane>
+                <Grid BorderBrush="{ThemeResource Hairline}" BorderThickness="0,0,1,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="68"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="23,0" Spacing="10">
+                        <FontIcon Glyph="&#xE81E;" FontSize="25" Foreground="{ThemeResource Highlight}"/>
+                        <TextBlock Text="Úklid" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1">
+                        <StackPanel x:Name="Navigation" Padding="12,6" Spacing="4" Visibility="Collapsed">
+                            <Button x:Name="OverviewLink" Click="Navigate" Style="{StaticResource ActiveNav}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xECA5;" FontSize="16"/>
+                                    <TextBlock Text="Přehled"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="CleanupLink" Click="Navigate" Style="{StaticResource NavButton}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE74D;" FontSize="16"/>
+                                    <TextBlock x:Name="CleanupCount"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="Projects" Click="OpenDevelopment" Style="{StaticResource NavButton}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE8B7;" FontSize="16"/>
+                                    <TextBlock x:Name="ProjectCount"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="Analysis" Click="OpenDevelopment" Style="{StaticResource NavButton}">
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <FontIcon Glyph="&#xE9D2;" FontSize="16"/>
+                                    <TextBlock Text="Analýza"/>
+                                </StackPanel>
+                            </Button>
+                            <Border Height="1" Margin="6,14" Background="{ThemeResource Hairline}"/>
+                            <TextBlock Text="Kategorie" Style="{StaticResource Note}" Margin="12,0,0,6"/>
+                            <StackPanel x:Name="Categories" Spacing="2"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <Border x:Name="AppearanceFooter" Grid.Row="2" BorderBrush="{ThemeResource Hairline}" BorderThickness="0,1,0,0" Padding="18">
+                        <ComboBox x:Name="Appearance" Header="Vzhled" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                            <ComboBoxItem Content="Systém"/>
+                            <ComboBoxItem Content="Světlý"/>
+                            <ComboBoxItem Content="Tmavý"/>
+                        </ComboBox>
+                    </Border>
+                </Grid>
+            </SplitView.Pane>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition x:Name="GuidanceRow" Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid ColumnSpacing="12" RowSpacing="8" Padding="18,15" BorderBrush="{ThemeResource Hairline}" BorderThickness="0,0,0,1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="MenuButton" Visibility="Collapsed" Click="OpenMenu" AutomationProperties.Name="Navigace a vzhled">
+                            <FontIcon Glyph="&#xE700;" FontSize="16"/>
+                        </Button>
+                        <TextBox Grid.Column="1" x:Name="Search" PlaceholderText="Hledat v návrzích" CornerRadius="9"
+                                 AutomationProperties.Name="Hledat v návrzích podle názvu nebo cesty" VerticalAlignment="Center"/>
+                    </Grid>
+                    <StackPanel x:Name="Actions" Grid.Column="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                        <Button x:Name="Home" Content="Výchozí sken" Click="Reset" Visibility="Collapsed"/>
+                        <Button x:Name="ChooseFolder" Content="Vybrat složku" Click="Choose" CornerRadius="9" Padding="14,7"/>
+                        <Button x:Name="Rescan" Content="Nový sken" Click="Refresh" Style="{StaticResource PrimaryAction}"/>
+                    </StackPanel>
+                </Grid>
+                <ScrollViewer Grid.Row="1" MaxHeight="80">
+                    <TextBlock x:Name="Message" TextWrapping="Wrap" Foreground="{ThemeResource Highlight}" Margin="20,0"
+                               IsTextSelectionEnabled="True" AutomationProperties.LiveSetting="Polite"/>
+                </ScrollViewer>
+                <StackPanel x:Name="Busy" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="16">
+                    <ProgressRing x:Name="Spinner" IsActive="True" Foreground="{ThemeResource Highlight}"/>
+                    <TextBlock x:Name="Progress" Text="Procházím soubory…" FontSize="18" FontWeight="SemiBold"
+                               TextWrapping="Wrap" TextAlignment="Center"/>
+                    <Button x:Name="Cancel" Content="Zastavit sken" Click="Stop" HorizontalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel x:Name="Incomplete" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center"
+                            Spacing="14" Visibility="Collapsed">
+                    <TextBlock Text="Sken není dokončený" FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                    <Button Content="Zopakovat sken" Click="Refresh" Style="{StaticResource PrimaryAction}" HorizontalAlignment="Center"/>
+                </StackPanel>
+                <ScrollViewer x:Name="ChoiceScroll" Grid.Row="2" Visibility="Collapsed">
+                    <StackPanel x:Name="Results" Margin="24" MaxWidth="1400" Spacing="14">
+                        <StackPanel x:Name="Overview" Spacing="14" Margin="0,0,0,10">
+                            <TextBlock Text="Přehled úložiště" FontWeight="SemiBold" FontSize="26" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="Scope" Foreground="{ThemeResource Muted}" TextTrimming="CharacterEllipsis"
+                                       IsTextSelectionEnabled="True"/>
+                            <TextBlock x:Name="Scanned" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <Grid x:Name="Chart" Height="11" CornerRadius="4"/>
+                            <TextBlock x:Name="Skipped" Style="{StaticResource Note}"/>
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="FolderTitle" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                <Button x:Name="Expand" Grid.Column="1" Click="ExpandFolders"/>
+                            </Grid>
+                            <Grid x:Name="Folders" ColumnSpacing="14" RowSpacing="14"/>
+                        </StackPanel>
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="Heading" FontWeight="SemiBold" FontSize="18" VerticalAlignment="Center"
+                                       TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                            <ToggleButton x:Name="SelectedOnly" Grid.Column="1" Content="Vybrané (0)" CornerRadius="8"/>
+                        </Grid>
+                        <TextBlock x:Name="Estimate" Style="{StaticResource Note}" Margin="0,-7,0,0"/>
+                        <StackPanel x:Name="Empty" Spacing="12" Margin="0,24">
+                            <TextBlock x:Name="NoMatches" Style="{StaticResource Note}" TextAlignment="Center"/>
+                            <Button x:Name="ClearFilter" Content="Zobrazit vše" HorizontalAlignment="Center" Click="Navigate"/>
+                        </StackPanel>
+                        <Grid x:Name="Choices" RowSpacing="16" ColumnSpacing="16"/>
+                    </StackPanel>
+                </ScrollViewer>
+                <Grid x:Name="SelectionBar" Grid.Row="3" Visibility="Collapsed" Padding="16,12" ColumnSpacing="10"
+                      Background="{ThemeResource Surface}" BorderBrush="{ThemeResource Hairline}" BorderThickness="0,1,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock x:Name="SelectionTotal" VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap"
+                               AutomationProperties.LiveSetting="Polite"/>
+                    <Button Grid.Column="1" x:Name="ResetSelection" Content="Zrušit výběr" Click="ClearSelection"/>
+                    <Button Grid.Column="2" x:Name="Review" Style="{StaticResource PrimaryAction}" Content="Zkontrolovat výběr" Click="Confirm"/>
+                </Grid>
+                <Grid x:Name="GuidanceFooter" Grid.Row="4" VerticalAlignment="Center" Padding="20,12" ColumnSpacing="18" RowSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid x:Name="NextStep" ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Width="32" Height="32" CornerRadius="10" Background="{ThemeResource CanvasFill}">
+                            <FontIcon x:Name="StepIcon" Glyph="&#xE9D5;" FontSize="16" Foreground="{ThemeResource Highlight}"/>
+                            <FontIcon x:Name="CautionIcon" Glyph="&#xE7BA;" FontSize="16" Foreground="{ThemeResource Warning}"/>
+                        </Grid>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3" AutomationProperties.LiveSetting="Polite">
+                            <TextBlock x:Name="StepTitle" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="StepDetail" Style="{StaticResource Note}"/>
+                        </StackPanel>
+                    </Grid>
+                    <Border x:Name="FooterDivider" Grid.Column="1" Width="1" Background="{ThemeResource Hairline}"/>
+                    <Grid x:Name="Prevention" Grid.Column="2" ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="32" Height="32" CornerRadius="10" Background="{ThemeResource CanvasFill}">
+                            <FontIcon Glyph="&#xEA80;" FontSize="16" Foreground="{ThemeResource Positive}"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                            <TextBlock x:Name="TipTitle" Style="{StaticResource PositiveText}" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="TipText" Style="{StaticResource Note}" AutomationProperties.LiveSetting="Polite"/>
+                        </StackPanel>
+                        <Button Grid.Column="2" Click="NextTip" CornerRadius="16" Width="32" Height="32" Padding="0"
+                                AutomationProperties.Name="Další tip" ToolTipService.ToolTip="Další tip">
+                            <FontIcon Glyph="&#xE76C;" FontSize="12"/>
+                        </Button>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </SplitView>
+    </Grid>
+</Window>
