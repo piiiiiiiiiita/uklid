@@ -41,7 +41,7 @@ jobs:
           dotnet publish windows\Uklid.csproj -c Release -r win-x64 -p:Platform=x64 --self-contained true -p:WindowsAppSDKSelfContained=true -o build\windows
       - name: Ověřit obsah a zabalit aplikaci
         run: |
-          foreach ($file in 'Úklid.exe', 'uklid_core.dll', 'coreclr.dll', 'Microsoft.UI.Xaml.dll', 'art/AppIcon.ico', 'art/ridge-0.jpg') {
+          foreach ($file in 'Úklid.exe', 'uklid_core.dll', 'coreclr.dll', 'Microsoft.UI.Xaml.dll', 'resources.pri', 'art/AppIcon.ico', 'art/ridge-0.jpg') {
             if (!(Test-Path "build/windows/$file" -PathType Leaf)) { throw "Chybí $file" }
           }
           Compress-Archive -Path build/windows/* -DestinationPath build/Uklid-Windows-x64.zip
