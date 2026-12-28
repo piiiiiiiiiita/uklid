@@ -12,24 +12,24 @@ fn owned(s: String) -> *mut c_char {
 }
 
 #[no_mangle]
-pub extern "C" fn volno_progress() -> u64 {
+pub extern "C" fn uklid_progress() -> u64 {
     scan::COUNT.load(Relaxed)
 }
 
 #[no_mangle]
-pub extern "C" fn volno_cancel() {
+pub extern "C" fn uklid_cancel() {
     scan::CANCEL.store(true, Relaxed);
 }
 
 #[no_mangle]
-pub extern "C" fn volno_begin() {
+pub extern "C" fn uklid_begin() {
     scan::CANCEL.store(false, Relaxed);
     scan::COUNT.store(0, Relaxed);
 }
 
 // Call with a UTF-8 string (empty for the default scope). The caller frees each result once.
 #[no_mangle]
-pub unsafe extern "C" fn volno_scan(path: *const c_char) -> *mut c_char {
+pub unsafe extern "C" fn uklid_scan(path: *const c_char) -> *mut c_char {
     if path.is_null() {
         return std::ptr::null_mut();
     }
@@ -79,7 +79,7 @@ fn report_action(
 // Only numeric scan IDs cross the preview boundary. Each preview invalidates its predecessor.
 #[cfg(target_os = "macos")]
 #[no_mangle]
-pub unsafe extern "C" fn volno_brew_preview(ids: *const c_char) -> *mut c_char {
+pub unsafe extern "C" fn uklid_brew_preview(ids: *const c_char) -> *mut c_char {
     report_action(|report| {
         report.brew_plan = None;
         if ids.is_null() {
@@ -93,7 +93,7 @@ pub unsafe extern "C" fn volno_brew_preview(ids: *const c_char) -> *mut c_char {
 
 #[cfg(target_os = "macos")]
 #[no_mangle]
-pub extern "C" fn volno_brew_uninstall(confirmed: u64) -> *mut c_char {
+pub extern "C" fn uklid_brew_uninstall(confirmed: u64) -> *mut c_char {
     report_action(|report| {
         let (token, plan) = report.brew_plan.take().ok_or("Výběr už neplatí.")?;
         if token != confirmed {
@@ -105,7 +105,7 @@ pub extern "C" fn volno_brew_uninstall(confirmed: u64) -> *mut c_char {
 
 #[cfg(not(target_os = "ios"))]
 #[no_mangle]
-pub unsafe extern "C" fn volno_docker_preview(ids: *const c_char) -> *mut c_char {
+pub unsafe extern "C" fn uklid_docker_preview(ids: *const c_char) -> *mut c_char {
     report_action(|report| {
         report.docker_plan = None;
         if ids.is_null() {
@@ -119,7 +119,7 @@ pub unsafe extern "C" fn volno_docker_preview(ids: *const c_char) -> *mut c_char
 
 #[cfg(not(target_os = "ios"))]
 #[no_mangle]
-pub extern "C" fn volno_docker_remove(confirmed: u64) -> *mut c_char {
+pub extern "C" fn uklid_docker_remove(confirmed: u64) -> *mut c_char {
     report_action(|report| {
         let (token, plan) = report
             .docker_plan
@@ -134,7 +134,7 @@ pub extern "C" fn volno_docker_remove(confirmed: u64) -> *mut c_char {
 
 #[cfg(not(target_os = "ios"))]
 #[no_mangle]
-pub unsafe extern "C" fn volno_sdk_preview(ids: *const c_char) -> *mut c_char {
+pub unsafe extern "C" fn uklid_sdk_preview(ids: *const c_char) -> *mut c_char {
     report_action(|report| {
         report.sdk_plan = None;
         if ids.is_null() {
@@ -148,7 +148,7 @@ pub unsafe extern "C" fn volno_sdk_preview(ids: *const c_char) -> *mut c_char {
 
 #[cfg(not(target_os = "ios"))]
 #[no_mangle]
-pub extern "C" fn volno_sdk_remove(
+pub extern "C" fn uklid_sdk_remove(
     confirmed: u64,
     recycle: Option<crate::inventory::sdk::Recycle>,
 ) -> *mut c_char {
@@ -164,7 +164,7 @@ pub extern "C" fn volno_sdk_remove(
 // A selection is single-use and scoped to the most recent completed scan.
 // No path provided by the UI can become a removal target.
 #[no_mangle]
-pub extern "C" fn volno_take(id: u64) -> *mut c_char {
+pub extern "C" fn uklid_take(id: u64) -> *mut c_char {
     std::panic::catch_unwind(|| {
         let mut current = CURRENT.lock().unwrap_or_else(|e| e.into_inner());
         if let Some(r) = current.as_mut() {
@@ -183,7 +183,7 @@ pub extern "C" fn volno_take(id: u64) -> *mut c_char {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn volno_free(p: *mut c_char) {
+pub unsafe extern "C" fn uklid_free(p: *mut c_char) {
     if !p.is_null() {
         drop(CString::from_raw(p));
     }

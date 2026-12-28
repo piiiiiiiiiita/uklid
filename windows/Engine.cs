@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Volno;
+namespace Uklid;
 
 internal record DiskItem(string Path, ulong Bytes);
 internal record Category(string Name, ulong Bytes, DiskItem[] Items);
@@ -53,38 +53,38 @@ internal static class Engine
             ? available : null;
     }
 
-    const string Library = "volno_core.dll";
-    [DllImport(Library)] internal static extern void volno_begin();
-    [DllImport(Library)] internal static extern void volno_cancel();
-    [DllImport(Library)] internal static extern ulong volno_progress();
-    [DllImport(Library)] static extern IntPtr volno_scan([MarshalAs(UnmanagedType.LPUTF8Str)] string root);
-    [DllImport(Library)] static extern IntPtr volno_sdk_preview([MarshalAs(UnmanagedType.LPUTF8Str)] string ids);
+    const string Library = "uklid_core.dll";
+    [DllImport(Library)] internal static extern void uklid_begin();
+    [DllImport(Library)] internal static extern void uklid_cancel();
+    [DllImport(Library)] internal static extern ulong uklid_progress();
+    [DllImport(Library)] static extern IntPtr uklid_scan([MarshalAs(UnmanagedType.LPUTF8Str)] string root);
+    [DllImport(Library)] static extern IntPtr uklid_sdk_preview([MarshalAs(UnmanagedType.LPUTF8Str)] string ids);
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     delegate int Recycle([MarshalAs(UnmanagedType.LPUTF8Str)] string path);
-    [DllImport(Library)] static extern IntPtr volno_sdk_remove(ulong token, Recycle recycle);
-    [DllImport(Library)] static extern IntPtr volno_docker_preview([MarshalAs(UnmanagedType.LPUTF8Str)] string ids);
-    [DllImport(Library)] static extern IntPtr volno_docker_remove(ulong token);
-    [DllImport(Library)] static extern IntPtr volno_take(ulong id);
-    [DllImport(Library)] static extern void volno_free(IntPtr text);
+    [DllImport(Library)] static extern IntPtr uklid_sdk_remove(ulong token, Recycle recycle);
+    [DllImport(Library)] static extern IntPtr uklid_docker_preview([MarshalAs(UnmanagedType.LPUTF8Str)] string ids);
+    [DllImport(Library)] static extern IntPtr uklid_docker_remove(ulong token);
+    [DllImport(Library)] static extern IntPtr uklid_take(ulong id);
+    [DllImport(Library)] static extern void uklid_free(IntPtr text);
     [DllImport(Library, CharSet = CharSet.Unicode, ExactSpelling = true)]
-    static extern int volno_recycle(string path, IntPtr owner);
+    static extern int uklid_recycle(string path, IntPtr owner);
 
     private static string? TakeString(IntPtr ptr)
     {
         if (ptr == IntPtr.Zero) return null;
         try { return Marshal.PtrToStringUTF8(ptr); }
-        finally { volno_free(ptr); }
+        finally { uklid_free(ptr); }
     }
 
-    public static Report Scan(string path) => Decode<Report>(volno_scan(path)) ?? throw new IOException("Neúplná zpráva skeneru.");
-    public static SdkPreview? PreviewSdk(ulong[] ids) => Decode<SdkPreview>(volno_sdk_preview(JsonSerializer.Serialize(ids)));
+    public static Report Scan(string path) => Decode<Report>(uklid_scan(path)) ?? throw new IOException("Neúplná zpráva skeneru.");
+    public static SdkPreview? PreviewSdk(ulong[] ids) => Decode<SdkPreview>(uklid_sdk_preview(JsonSerializer.Serialize(ids)));
     public static RemovalOutcome RemoveSdk(ulong token, IntPtr owner) =>
-        OnSta(() => Decode<RemovalOutcome>(volno_sdk_remove(token, path => {
-            try { return volno_recycle(path, owner); }
+        OnSta(() => Decode<RemovalOutcome>(uklid_sdk_remove(token, path => {
+            try { return uklid_recycle(path, owner); }
             catch (Exception) { return 0; }
         })) ?? throw new IOException("Výsledek odebrání SDK není znám.")).GetAwaiter().GetResult();
-    public static DockerPreview? PreviewDocker(ulong[] ids) => Decode<DockerPreview>(volno_docker_preview(JsonSerializer.Serialize(ids)));
-    public static RemovalOutcome RemoveDocker(ulong token) => Decode<RemovalOutcome>(volno_docker_remove(token)) ?? throw new IOException("Výsledek změny Dockeru není znám.");
+    public static DockerPreview? PreviewDocker(ulong[] ids) => Decode<DockerPreview>(uklid_docker_preview(JsonSerializer.Serialize(ids)));
+    public static RemovalOutcome RemoveDocker(ulong token) => Decode<RemovalOutcome>(uklid_docker_remove(token)) ?? throw new IOException("Výsledek změny Dockeru není znám.");
 
     static T? Decode<T>(IntPtr ptr) where T : class
     {
@@ -101,8 +101,8 @@ internal static class Engine
         int moved = 0;
         foreach (var choice in items)
         {
-            var path = TakeString(volno_take(choice.Id));
-            if (path != null && path == choice.Path && volno_recycle(path, owner) != 0) moved++;
+            var path = TakeString(uklid_take(choice.Id));
+            if (path != null && path == choice.Path && uklid_recycle(path, owner) != 0) moved++;
         }
         return moved;
     });

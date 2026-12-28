@@ -4,7 +4,7 @@ SUPPORTED_PLATFORMS = iphoneos iphonesimulator
 IPHONEOS_DEPLOYMENT_TARGET = 16.0
 TARGETED_DEVICE_FAMILY = 1,2
 ARCHS = arm64
-PRODUCT_BUNDLE_IDENTIFIER = local.volno.app
+PRODUCT_BUNDLE_IDENTIFIER = local.uklid.app
 PRODUCT_NAME = $(TARGET_NAME)
 // Keep the executable name in NFD (U + U+0301) so codesign excludes it from sealed resources.
 EXECUTABLE_NAME = $(EXECUTABLE_PREFIX)Úklid$(EXECUTABLE_SUFFIX)
@@ -19,8 +19,8 @@ INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES
 INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES
 INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortraitUpsideDown
 SWIFT_VERSION = 6.0
-SWIFT_OBJC_BRIDGING_HEADER = Volno.h
+SWIFT_OBJC_BRIDGING_HEADER = Uklid.h
 RUST_TARGET = aarch64-apple-ios
 RUST_TARGET[sdk=iphonesimulator*] = aarch64-apple-ios-sim
 LIBRARY_SEARCH_PATHS = "$(SRCROOT)/../target/$(RUST_TARGET)/release"
-OTHER_LDFLAGS = -lvolno
+OTHER_LDFLAGS = -luklid

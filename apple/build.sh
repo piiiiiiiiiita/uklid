@@ -15,7 +15,7 @@ case "${1:-macos}" in
         executable="$content/MacOS/$binary_name"
         mkdir -p "$content/Resources"
         cp art/ridge-*.jpg "$content/Resources/"
-        lib=target/release/libvolno.a
+        lib=target/release/libuklid.a
         cargo build --release --locked
         ;;
     simulator|ios)
@@ -28,14 +28,14 @@ case "${1:-macos}" in
             triple=arm64-apple-ios16.0
             rust=aarch64-apple-ios
         fi
-        if [[ -z "${VOLNO_SYSROOT:-}" && -d "$PWD/target/tooling/lib/rustlib/$rust" && ! -d "$(rustc --print sysroot)/lib/rustlib/$rust" ]]; then
-            VOLNO_SYSROOT="$PWD/target/tooling"
+        if [[ -z "${UKLID_SYSROOT:-}" && -d "$PWD/target/tooling/lib/rustlib/$rust" && ! -d "$(rustc --print sysroot)/lib/rustlib/$rust" ]]; then
+            UKLID_SYSROOT="$PWD/target/tooling"
         fi
-        if [[ -n "${VOLNO_SYSROOT:-}" ]]; then
-            export CARGO_ENCODED_RUSTFLAGS=$'--sysroot\x1f'"$VOLNO_SYSROOT"
+        if [[ -n "${UKLID_SYSROOT:-}" ]]; then
+            export CARGO_ENCODED_RUSTFLAGS=$'--sysroot\x1f'"$UKLID_SYSROOT"
         fi
         cargo build --release --locked --lib --target "$rust"
-        lib="target/$rust/release/libvolno.a"
+        lib="target/$rust/release/libuklid.a"
         root="build/$1/Úklid.app"
         content="$root"
         executable="$root/$binary_name"
@@ -45,7 +45,7 @@ esac
 
 mkdir -p "$(dirname "$executable")"
 xcrun --sdk "$sdk" swiftc -target "$triple" -swift-version 6 -Osize -whole-module-optimization \
-    -parse-as-library -import-objc-header apple/Volno.h apple/*.swift "$lib" \
+    -parse-as-library -import-objc-header apple/Uklid.h apple/*.swift "$lib" \
     -Xlinker -dead_strip -o "$executable"
 cp apple/Info.plist "$content/Info.plist"
 if [[ "$sdk" != macosx ]]; then

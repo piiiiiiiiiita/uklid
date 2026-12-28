@@ -8,7 +8,7 @@ struct Audit {
     func write(_ type: String, _ status: String, _ result: String, _ data: [String: Any]) throws {
         let manager = FileManager.default
         let directory = try manager.url(for: .applicationSupportDirectory, in: .userDomainMask,
-                                        appropriateFor: nil, create: true).appendingPathComponent("Volno")
+                                        appropriateFor: nil, create: true).appendingPathComponent("Uklid")
         try manager.createDirectory(at: directory, withIntermediateDirectories: true)
         let file = directory.appendingPathComponent("uklid.jsonl")
         let volume = folder ?? URL(fileURLWithPath: NSHomeDirectory())
@@ -18,25 +18,25 @@ struct Audit {
         formatter.timeZone = .current
         var event: [String: Any] = [
             "id": UUID().uuidString, "run": run, "at": formatter.string(from: Date()), "source": "live",
-            "type":type, "status":status, "area":"volno.gui", "targets": [folder == nil ? "home+apps" : "folder"],
+            "type":type, "status":status, "area":"uklid.gui", "targets": [folder == nil ? "home+apps" : "folder"],
             "method": type == "scan" ? "Rust, metadata a pravidla obnovitelných dat 7 dní" : "FileManager.trashItem a kontrola cest",
             "result":result, "data":values
         ]
         let brew = data["homebrew_selected"] != nil
         if brew {
-            event["area"] = "volno.homebrew"
+            event["area"] = "uklid.homebrew"
             event["targets"] = ["Homebrew/Cellar"]
             event["method"] = "Kontrolní sken, brew uninstall --formula s přesným seznamem, ověření verzí"
         }
         let sdk = data["sdk_packages"] != nil
         if sdk {
-            event["area"] = "volno.sdk"
+            event["area"] = "uklid.sdk"
             event["targets"] = ["SDK", "simulátory"]
             event["method"] = "Nový sken, správce nebo systémový Koš podle plánu a ověření po jednotlivých položkách"
         }
         let docker = data["docker_images"] != nil
         if docker {
-            event["area"] = "volno.docker"
+            event["area"] = "uklid.docker"
             event["targets"] = ["Docker Engine"]
             event["method"] = "Místní API, výběr přesných ID a kontrola stavu Dockeru"
         }

@@ -1,0 +1,51 @@
+name: Úklid pro macOS a Windows
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS · Apple Silicon
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Sestavit a zabalit aplikaci
+        run: |
+          bash apple/build.sh macos
+          ditto -c -k --keepParent build/Úklid.app build/Uklid-macOS-arm64.zip
+          ditto -x -k build/Uklid-macOS-arm64.zip "$RUNNER_TEMP/check"
+          codesign --verify --strict --deep "$RUNNER_TEMP/check/Úklid.app"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: build/Uklid-macOS-arm64.zip
+          archive: false
+          if-no-files-found: error
+
+  windows:
+    name: Windows · x64
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - name: Sestavit aplikaci včetně .NET a Windows App SDK
+        shell: cmd
+        run: |
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          dotnet publish windows\Uklid.csproj -c Release -r win-x64 -p:Platform=x64 --self-contained true -p:WindowsAppSDKSelfContained=true -o build\windows
+      - name: Ověřit obsah a zabalit aplikaci
+        run: |
+          foreach ($file in 'Úklid.exe', 'uklid_core.dll', 'coreclr.dll', 'Microsoft.UI.Xaml.dll', 'art/ridge-0.jpg') {
+            if (!(Test-Path "build/windows/$file" -PathType Leaf)) { throw "Chybí $file" }
+          }
+          Compress-Archive -Path build/windows/* -DestinationPath build/Uklid-Windows-x64.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          path: build/Uklid-Windows-x64.zip
+          archive: false
+          if-no-files-found: error

@@ -174,7 +174,7 @@ enum Engine {
 
     private static func decode<T: Decodable>(_ raw: UnsafeMutablePointer<CChar>?) throws -> T {
         guard let raw else { throw Failure(error: "Jádro nevrátilo výsledek. Ověřte stav novým skenem.") }
-        defer { volno_free(raw) }
+        defer { uklid_free(raw) }
         let data = Data(bytes: raw, count: strlen(raw))
         let json = JSONDecoder()
         if let problem = try? json.decode(Failure.self, from: data) { throw problem }
@@ -182,17 +182,17 @@ enum Engine {
     }
 
     static func read(_ path: String) throws -> Report {
-        try decode(path.withCString { volno_scan($0) })
+        try decode(path.withCString { uklid_scan($0) })
     }
 
     #if os(macOS)
     static func sdkPreview(_ ids: Set<UInt64>) throws -> SDKPreview? {
         let json = String(decoding: try JSONEncoder().encode(ids), as: UTF8.self)
-        return try decode(json.withCString { volno_sdk_preview($0) })
+        return try decode(json.withCString { uklid_sdk_preview($0) })
     }
 
     static func removeSDK(_ token: UInt64) throws -> RemovalOutcome {
-        try decode(volno_sdk_remove(token) { raw in
+        try decode(uklid_sdk_remove(token) { raw in
             guard let raw else { return 0 }
             return Engine.recycle(String(cString: raw)) ? 1 : 0
         })
@@ -200,20 +200,20 @@ enum Engine {
 
     static func dockerPreview(_ ids: Set<UInt64>) throws -> DockerPreview? {
         let json = String(decoding: try JSONEncoder().encode(ids), as: UTF8.self)
-        return try decode(json.withCString { volno_docker_preview($0) })
+        return try decode(json.withCString { uklid_docker_preview($0) })
     }
 
     static func removeDocker(_ token: UInt64) throws -> RemovalOutcome {
-        try decode(volno_docker_remove(token))
+        try decode(uklid_docker_remove(token))
     }
 
     static func preview(_ ids: Set<UInt64>) throws -> BrewPreview? {
         let json = String(decoding: try JSONEncoder().encode(ids), as: UTF8.self)
-        return try decode(json.withCString { volno_brew_preview($0) })
+        return try decode(json.withCString { uklid_brew_preview($0) })
     }
 
     static func uninstall(_ token: UInt64) throws -> BrewOutcome {
-        try decode(volno_brew_uninstall(token))
+        try decode(uklid_brew_uninstall(token))
     }
     #endif
 
@@ -227,8 +227,8 @@ enum Engine {
     static func trash(_ choices: [Candidate]) -> Int {
         var count = 0
         for choice in choices {
-            guard let raw = volno_take(choice.id) else { continue }
-            defer { volno_free(raw) }
+            guard let raw = uklid_take(choice.id) else { continue }
+            defer { uklid_free(raw) }
             let checked = String(cString: raw)
             guard checked.utf8.elementsEqual(choice.path.utf8) else { continue }
             if recycle(checked) { count += 1 }
@@ -352,7 +352,7 @@ final class Storage: ObservableObject {
         audit = Audit(folder: folder)
         _ = log("scan", "ok", "Zahájen sken bez mazání.", [:])
         busy = true
-        volno_begin()
+        uklid_begin()
         Task {
             do {
                 let (value, space) = try await Task.detached(priority: .userInitiated) {
@@ -374,7 +374,7 @@ final class Storage: ObservableObject {
                 ])
             } catch {
                 message = [note, error.localizedDescription].filter { !$0.isEmpty }.joined(separator: " ")
-                _ = log("scan", error.localizedDescription == "Sken byl zastaven." ? "skipped" : "failed", "Sken nedokončen.", ["files_progress":volno_progress()])
+                _ = log("scan", error.localizedDescription == "Sken byl zastaven." ? "skipped" : "failed", "Sken nedokončen.", ["files_progress":uklid_progress()])
             }
             busy = false
         }
@@ -408,7 +408,7 @@ final class Storage: ObservableObject {
         busy = true
         removing = title
         message = ""
-        volno_begin()
+        uklid_begin()
         Task {
             do {
                 let result = try await Task.detached(priority: .userInitiated) {
@@ -445,7 +445,7 @@ final class Storage: ObservableObject {
         message = ""
         busy = true
         uninstalling = true
-        volno_begin()
+        uklid_begin()
         Task {
             do {
                 let result = try await Task.detached(priority: .userInitiated) {

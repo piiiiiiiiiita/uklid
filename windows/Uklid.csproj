@@ -2,7 +2,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <AssemblyName>Úklid</AssemblyName>
-    <RootNamespace>Volno</RootNamespace>
+    <RootNamespace>Uklid</RootNamespace>
     <AssemblyTitle>Úklid</AssemblyTitle>
     <Product>Úklid</Product>
     <Authors>Píta</Authors>
@@ -21,7 +21,7 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.251106002" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4948" />
     <Content Include="..\art\ridge-*.jpg" Link="art\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest"/>
-    <Content Include="..\target\volno_core.dll" Link="volno_core.dll" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\target\uklid_core.dll" Link="uklid_core.dll" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="NativeCore" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
     <Exec Command="call native.cmd" />

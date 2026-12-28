@@ -5,7 +5,7 @@ using Microsoft.UI.Xaml.Media;
 using Windows.Storage.Pickers;
 using WinRT.Interop;
 
-namespace Volno;
+namespace Uklid;
 
 public sealed partial class MainWindow : Window
 {
@@ -29,14 +29,14 @@ public sealed partial class MainWindow : Window
 
     bool cleanupPage, expanded;
     static readonly string appearanceFile = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Volno", "appearance.txt");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Uklid", "appearance.txt");
 
     public MainWindow()
     {
         InitializeComponent();
         handle = WindowNative.GetWindowHandle(this);
         AppWindow.Resize(new Windows.Graphics.SizeInt32 { Width = 1180, Height = 860 });
-        timer.Tick += (_, _) => Progress.Text = $"Procházím soubory…  {Engine.volno_progress():N0}";
+        timer.Tick += (_, _) => Progress.Text = $"Procházím soubory…  {Engine.uklid_progress():N0}";
         Root.SizeChanged += (_, _) => ArrangePanels();
         GuidanceFooter.SizeChanged += (_, args) => AppearanceFooter.MinHeight = args.NewSize.Height;
         AppearanceFooter.SizeChanged += (_, args) => GuidanceRow.MinHeight = args.NewSize.Height;
@@ -194,7 +194,7 @@ public sealed partial class MainWindow : Window
     async void Reset(object sender, RoutedEventArgs e) { folder = ""; await Scan(); }
     void Stop(object sender, RoutedEventArgs e)
     {
-        Engine.volno_cancel();
+        Engine.uklid_cancel();
         timer.Stop();
         Cancel.IsEnabled = false;
         Progress.Text = "Zastavuji sken…";
@@ -291,7 +291,7 @@ public sealed partial class MainWindow : Window
         Log("scan", "ok", "Zahájen sken bez mazání.", new {});
         try
         {
-            Engine.volno_begin();
+            Engine.uklid_begin();
             timer.Start();
             var (report, space) = await Task.Run(() => (Engine.Scan(folder), Engine.LowSpace(folder)));
             lowSpace = space;
@@ -538,7 +538,7 @@ public sealed partial class MainWindow : Window
         Progress.Text = $"{title} · ověřuji a odebírám výběr…";
         try
         {
-            Engine.volno_begin();
+            Engine.uklid_begin();
             var result = await Task.Run(action);
             string status = result.Success ? "ok" : result.Removed > 0 ? "partial" : "failed";
             Message.Text = $"{title} · ověřeno odebrání {result.Removed} z {total} položek.";

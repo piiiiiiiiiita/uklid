@@ -52,7 +52,7 @@ static int recycle(const wchar_t* path, HWND owner) {
         SUCCEEDED(operation->GetAnyOperationsAborted(&aborted)) && !aborted && guard->moved;
 }
 
-extern "C" __declspec(dllexport) int volno_recycle(const wchar_t* path, HWND owner) {
+extern "C" __declspec(dllexport) int uklid_recycle(const wchar_t* path, HWND owner) {
     if (FAILED(CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED))) return 0;
     int result = recycle(path, owner);
     CoUninitialize();

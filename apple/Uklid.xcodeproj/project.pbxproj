@@ -61,10 +61,10 @@
         };
         A0000000000000000000000A = {isa = XCBuildConfiguration; baseConfigurationReference = B00000000000000000000005; buildSettings = {}; name = Debug;};
         A0000000000000000000000B = {isa = XCBuildConfiguration; baseConfigurationReference = B00000000000000000000005; buildSettings = {}; name = Release;};
-        B00000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Volno.swift; sourceTree = "<group>";};
+        B00000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Uklid.swift; sourceTree = "<group>";};
         B00000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storage.swift; sourceTree = "<group>";};
         B00000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audit.swift; sourceTree = "<group>";};
-        B00000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Volno.h; sourceTree = "<group>";};
+        B00000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Uklid.h; sourceTree = "<group>";};
         B00000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = iOS.xcconfig; sourceTree = "<group>";};
         B00000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "Úklid.app"; sourceTree = BUILT_PRODUCTS_DIR;};
         C00000000000000000000001 = {isa = PBXBuildFile; fileRef = B00000000000000000000001;};

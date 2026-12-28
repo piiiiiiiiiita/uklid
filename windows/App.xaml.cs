@@ -1,6 +1,6 @@
 using Microsoft.UI.Xaml;
 
-namespace Volno;
+namespace Uklid;
 
 public partial class App : Application
 {

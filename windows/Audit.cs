@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Volno;
+namespace Uklid;
 
 internal class Audit(string folder)
 {
@@ -12,7 +12,7 @@ internal class Audit(string folder)
         try
         {
             string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            string dir = Directory.CreateDirectory(Path.Combine(local, "Volno")).FullName;
+            string dir = Directory.CreateDirectory(Path.Combine(local, "Uklid")).FullName;
             long? free = null;
             try { free = new DriveInfo(Path.GetPathRoot(folder.Length == 0 ? local : folder)!).AvailableFreeSpace; }
             catch (Exception) { /* A disconnected drive still needs a log entry. */ }
@@ -21,7 +21,7 @@ internal class Audit(string folder)
             bool sdk = manager == "SDK a simulátory";
             var entry = new {
                 id = Guid.NewGuid(), run, at = DateTimeOffset.Now, source = "live", type, status,
-                area = sdk ? "volno.sdk" : docker ? "volno.docker" : "volno.gui",
+                area = sdk ? "uklid.sdk" : docker ? "uklid.docker" : "uklid.gui",
                 targets = new[] {sdk ? "SDK a simulátory" : docker ? "Docker Engine" : folder.Length == 0 ? "home+apps" : "folder"},
                 method = sdk ? "Kontrolní sken, správce nebo systémový Koš podle plánu a ověření položek" : docker ? "Místní API, výběr přesných ID a kontrola stavu Dockeru" : type == "scan" ? "Rust, metadata a pravidla obnovitelných dat 7 dní" : "IFileOperation a kontrola cest",
                 authorization = change ? "Uživatel potvrdil výběr." : null,

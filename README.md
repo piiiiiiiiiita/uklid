@@ -4,9 +4,18 @@ Autor: Píta
 
 Nativní přehled úložiště a úklid vývojářských cache. Na Macu a Windows lze odebrat vybrané verze Flutteru, Rustu, Node.js, Pythonu a .NET, balíčky Android SDK, emulátory Androidu, obrazy a build cache Dockeru. Mac podporuje také staré simulátory Apple a formule Homebrew. Sdílené jádro je v Rustu. Na Macu a iPhonu je rozhraní ve SwiftUI, na Windows ve WinUI 3. Aplikace zpracovává metadata místně a nepotřebuje server ani webový prohlížeč.
 
+## Stažení
+
+Po každém pushi se v [GitHub Actions](https://github.com/piiiiiiiiiita/uklid/actions/workflows/build.yml) sestaví dvě verze. Přihlas se na GitHub, otevři poslední úspěšný běh a v části **Artifacts** stáhni ZIP pro svůj počítač.
+
+| Balíček | Jak ho spustit |
+| --- | --- |
+| `Uklid-macOS-arm64.zip` | Na Macu s Apple Silicon a macOS 13 nebo novějším rozbal ZIP a otevři **Úklid.app**. Aplikace má místní podpis bez notarizace od Applu. |
+| `Uklid-Windows-x64.zip` | Na Windows x64 rozbal celý ZIP do samostatné složky a spusť **Úklid.exe**. Ponech vedle něj přiložené knihovny .NET, Windows App SDK a složku `art`. |
+
 ## První použití na Macu a ve Windows
 
-Na Macu otevři [Úklid.app](build/Úklid.app), ve Windows spusť Úklid.exe. Výchozí sken začne po otevření. Vedle výchozího rozsahu lze zvolit jednu složku a sken kdykoli zastavit. Pokud macOS požádá o přístup, rozhodni podle toho, které složky chceš zahrnout.
+Výchozí sken začne po otevření. Vedle výchozího rozsahu lze zvolit jednu složku a sken kdykoli zastavit. Pokud macOS požádá o přístup, rozhodni podle toho, které složky chceš zahrnout.
 
 V dolní části postranního panelu přepni **Vzhled** mezi možnostmi **Systém**, **Světlý** a **Tmavý**. Výchozí volba sleduje nastavení počítače. Aplikace si výběr pamatuje i po zavření. V úzkém okně Windows otevři postranní panel tlačítkem nabídky vlevo nahoře.
 
@@ -59,7 +68,7 @@ Pro zkoušku použij samostatnou kopii důvěryhodného projektu v čistém pros
 | [Yarn Classic](https://classic.yarnpkg.com/lang/en/docs/cli/install/) | `yarn install --frozen-lockfile` |
 | [Moderní Yarn](https://yarnpkg.com/cli/install) s `nodeLinker: node-modules` | `yarn install --immutable`. Samotný Plug’n’Play bez složky `node_modules` se do přehledu nezapočítává. |
 
-Lokální výpis získáš příkazem `target/release/volno --node-modules`. Na konec můžeš doplnit absolutní cestu ke složce. Obsahuje názvy a cesty projektů. Běžný souhrn CLI zůstává anonymní. Integrační test spustíš přes `cargo test --locked --test node_modules`.
+Lokální výpis získáš příkazem `target/release/uklid --node-modules`. Na konec můžeš doplnit absolutní cestu ke složce. Obsahuje názvy a cesty projektů. Běžný souhrn CLI zůstává anonymní. Integrační test spustíš přes `cargo test --locked --test node_modules`.
 
 ### Úklid více projektů na Macu a Windows
 
@@ -180,9 +189,9 @@ Z [projektového deníku](uklid.jsonl) vycházejí například pravidla pro Home
 
 GUI připisuje anonymizované záznamy JSONL o skenech, potvrzeném plánu, výsledku a kontrole. Ukládá objemy, počty a názvy pravidel. Identifikátor běhu spojuje související události. Volné místo na svazku se měří zvlášť od odhadu. Pokud nelze zapsat plán, aplikace úklid nespustí. U SDK ukládá počty balíčků a zařízení, odhad včetně samostatného objemu pro Koš a počet ověřených odebrání bez jmen a cest. U Dockeru zaznamená počty obrazů a záznamů cache, odhad, možný překryv a ověřený počet odebraných položek. Případný údaj Dockeru o uvolněné cache vede samostatně. Názvy obrazů ani ID neukládá. U odinstalací Homebrew se zaznamenávají počty balíčků a závislostí, odhad a výsledek kontroly bez názvů projektů a cest.
 
-- macOS — `~/Library/Application Support/Volno/uklid.jsonl`
-- Windows — `%LOCALAPPDATA%\Volno\uklid.jsonl`
-- iOS — `Library/Application Support/Volno/uklid.jsonl` v kontejneru aplikace
+- macOS — `~/Library/Application Support/Uklid/uklid.jsonl`
+- Windows — `%LOCALAPPDATA%\Uklid\uklid.jsonl`
+- iOS — `Library/Application Support/Uklid/uklid.jsonl` v kontejneru aplikace
 
 ## Sestavení
 
@@ -200,8 +209,8 @@ open build/Úklid.app
 Výběr a filtrování na ukázkových datech ověříš po sestavení bez spuštění skenu.
 
 ```sh
-xcrun --sdk macosx swiftc -swift-version 6 -parse-as-library -import-objc-header apple/Volno.h \
-    apple/Storage.swift apple/Audit.swift tests/Suggestions.swift target/release/libvolno.a -o target/suggestions-test
+xcrun --sdk macosx swiftc -swift-version 6 -parse-as-library -import-objc-header apple/Uklid.h \
+    apple/Storage.swift apple/Audit.swift tests/Suggestions.swift target/release/libuklid.a -o target/suggestions-test
 target/suggestions-test
 ```
 
@@ -211,11 +220,11 @@ Samostatný příkazový řádek vypisuje anonymní souhrn JSON. Pole `developme
 
 ```sh
 cargo build --release --locked
-target/release/volno
-target/release/volno "$HOME/Downloads"
+target/release/uklid
+target/release/uklid "$HOME/Downloads"
 ```
 
-Příkaz `target/release/volno --inventory` vypíše podrobné přehledy jako JSON. Obsahuje i místní názvy obrazů, zařízení, balíčků, vazby Homebrew a cesty k instalacím, projektům a zdrojům důkazů. V poli `brew.projects` je jeden záznam na projekt. `brew.estimated_bytes` je samostatný odhad včetně závislostí označených `exclusive`. Hodnota `null` znamená, že odhad není k dispozici. Před sdílením výstup anonymizuj. Běžný souhrn v `development.inventory` a místní deník GUI obsahují z těchto přehledů jen názvy sekcí a počty řádků.
+Příkaz `target/release/uklid --inventory` vypíše podrobné přehledy jako JSON. Obsahuje i místní názvy obrazů, zařízení, balíčků, vazby Homebrew a cesty k instalacím, projektům a zdrojům důkazů. V poli `brew.projects` je jeden záznam na projekt. `brew.estimated_bytes` je samostatný odhad včetně závislostí označených `exclusive`. Hodnota `null` znamená, že odhad není k dispozici. Před sdílením výstup anonymizuj. Běžný souhrn v `development.inventory` a místní deník GUI obsahují z těchto přehledů jen názvy sekcí a počty řádků.
 
 ### iOS a simulátor na Apple Silicon
 
@@ -223,7 +232,7 @@ Příkaz `target/release/volno --inventory` vypíše podrobné přehledy jako JS
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim
 bash apple/build.sh ios
 bash apple/build.sh simulator
-open apple/Volno.xcodeproj
+open apple/Uklid.xcodeproj
 ```
 
 Skripty vytvoří také statické knihovny pro Xcode. Po změně Rustu zopakuj sestavení příslušné platformy. V Xcode zvol cíl Úklid a zařízení. Pro fyzický telefon nastav vlastní tým v Signing & Capabilities a jedinečný Bundle Identifier. Balíček v build/ios je bez vývojářského podpisu. Pro běžící simulátor lze použít `xcrun simctl install booted build/simulator/Úklid.app`.
@@ -234,14 +243,14 @@ Použij **x64 Native Tools Command Prompt for VS 2022** s MSVC, Windows SDK, Rus
 
 ```bat
 rustup target add x86_64-pc-windows-msvc
-dotnet build windows\Volno.csproj -c Release -p:Platform=x64
+dotnet build windows\Uklid.csproj -c Release -p:Platform=x64
 ```
 
-Spusť Úklid.exe z výstupní složky sestavení vedle volno_core.dll a složky art s ilustracemi. MSBuild volá [native.cmd](windows/native.cmd), který sestaví Rust jako statickou knihovnu a připojí malou vrstvu C++ pro systémový Koš. WinUI 3 v C# komunikuje s jádrem přes rozhraní C.
+Spusť Úklid.exe z výstupní složky sestavení vedle uklid_core.dll a složky art s ilustracemi. MSBuild volá [native.cmd](windows/native.cmd), který sestaví Rust jako statickou knihovnu a připojí malou vrstvu C++ pro systémový Koš. WinUI 3 v C# komunikuje s jádrem přes rozhraní C.
 
 ### Rozsah ověření této verze
 
-Po přejmenování z Volna na Úklid zůstaly původní identifikátor aplikace, nastavení i cesty k deníkům zachované. Při sestavení pro Apple musí název spustitelného souboru používat rozložený zápis písmene Ú (Unicode NFD). Podpis balíčků ze skriptu ověříš příkazem `codesign --verify --strict --deep --verbose=2 build/Úklid.app build/simulator/Úklid.app`.
+Při sestavení pro Apple musí název spustitelného souboru používat rozložený zápis písmene Ú (Unicode NFD). Podpis balíčků ze skriptu ověříš příkazem `codesign --verify --strict --deep --verbose=2 build/Úklid.app build/simulator/Úklid.app`.
 
 Nové rozhraní macOS prošlo kontrolou na ukázkových datech ve světlém i tmavém vzhledu. Ověření zahrnulo vyhledávání, výběr, filtry, přechod do projektů a analýzy, kontrolu před úklidem i její zrušení. U změn WinUI 3 proběhla statická kontrola C# a XAML. Následující záznamy o práci se skutečnými daty se vztahují k předchozím sestavením.
 

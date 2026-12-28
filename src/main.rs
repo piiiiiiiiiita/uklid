@@ -10,7 +10,7 @@ fn main() -> ExitCode {
     } else {
         arg.filter(|_| !inventory)
     };
-    match volno::scan(folder.map(PathBuf::from)) {
+    match uklid::scan(folder.map(PathBuf::from)) {
         Ok(r) => {
             let categories: Vec<_> = r.categories.iter().map(|c| (c.name, c.bytes)).collect();
             let candidates: Vec<_> = r.candidates.iter().map(|c| (c.name, c.bytes)).collect();

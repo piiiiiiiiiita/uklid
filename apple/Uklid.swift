@@ -2,7 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 @main
-struct Volno: App {
+struct Uklid: App {
     var body: some Scene {
         #if os(macOS)
         Window("Úklid", id: "main") {
@@ -1047,10 +1047,10 @@ struct Dashboard: View {
                 .font(.title2.bold()).multilineTextAlignment(.center)
             if scanning {
                 TimelineView(.periodic(from: .now, by: 0.4)) { _ in
-                    Text("Zpracováno souborů  \(volno_progress().formatted())")
+                    Text("Zpracováno souborů  \(uklid_progress().formatted())")
                         .monospacedDigit().foregroundStyle(muted)
                 }
-                Button("Zastavit sken") { stopping = true; volno_cancel() }
+                Button("Zastavit sken") { stopping = true; uklid_cancel() }
                     .disabled(stopping).keyboardShortcut(.cancelAction).controlSize(.large)
             }
         }.padding().frame(maxWidth: .infinity, maxHeight: .infinity)
