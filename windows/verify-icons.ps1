@@ -8,6 +8,8 @@ using System.Runtime.InteropServices;
 public static class UklidIcons {
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     public static extern IntPtr SendMessage(IntPtr hwnd, uint msg, IntPtr kind, IntPtr dpi);
+    [DllImport("user32.dll")]
+    public static extern bool MoveWindow(IntPtr hwnd, int x, int y, int width, int height, bool repaint);
 }
 '@
 
@@ -48,6 +50,11 @@ try {
         if ($app.MainWindowHandle -and $app.MainWindowTitle -eq $exe.BaseName) { break }
     }
     if (!$app.MainWindowHandle -or $app.MainWindowTitle -ne $exe.BaseName) { throw 'No main window' }
+    # The 1180 x 860 startup window can cover the taskbar on the runner's 1024 x 768 screen.
+    $bar = $tray.Current.BoundingRectangle
+    if (![UklidIcons]::MoveWindow($app.MainWindowHandle, 16, 16, $bar.Width - 32, $bar.Top - 32, $true)) {
+        throw 'Could not fit the window above the taskbar'
+    }
     Start-Sleep 4
     Save-Taskbar 'taskbar.png'
     foreach ($kind in 0, 1) {
